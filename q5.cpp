@@ -239,7 +239,7 @@ void load_from_file(EditorState *state, const char *fname) {
         
         strcpy(line_copy, line_buf);
         
-        // Use add_line to append and handle potential internal array expansion
+    
         add_line(state, state->line_count, line_copy);
         
         free(line_copy); 
@@ -259,7 +259,7 @@ void run_test_suite(EditorState *state) {
     printf("      Minimal Line-Based Editor Test\n");
     printf("============================================\n");
     
-    // --- 1. Initial Additions (Testing Capacity Growth) ---
+    
     printf("\n--- 1. Initial Additions (Cap: %d) ---\n", state->buffer_cap);
     add_line(state, 0, "First line: Project setup."); 
     add_line(state, 1, "Second line: Core structs defined."); 
@@ -268,35 +268,35 @@ void run_test_suite(EditorState *state) {
     add_line(state, 4, "Fifth line: Should trigger a buffer resize!"); 
     show_buffer(state);
     
-    // --- 2. Insertion and Deletion ---
+
     printf("\n--- 2. Insert/Delete Testing (Pointer Shifting) ---\n");
     add_line(state, 0, "NEW: File header added."); 
     add_line(state, 3, "TEMP: Mid-document note."); 
-    delete_line(state, 6); // Delete "Fourth line..."
-    delete_line(state, 0); // Delete "NEW: File header..."
+    delete_line(state, 6); 
+    delete_line(state, 0);
     show_buffer(state);
     
-    // --- 3. Memory Optimization ---
+    
     printf("\n--- 3. Optimize Memory (ShrinkToFit) ---\n");
     optimize_memory(state);
     show_buffer(state);
 
-    // --- 4. File I/O and Stress Test ---
+    
     const char *test_file = "dev_scratchpad.txt";
     printf("\n--- 4a. Save to File ---\n");
     save_to_file(state, test_file);
 
-    // Prepare a new state for loading
+    
     EditorState *loaded_state = init_editor(); 
     load_from_file(loaded_state, test_file);
     show_buffer(loaded_state);
 
     printf("\n--- 4b. Stress Test (Long Line) ---\n");
     add_line(loaded_state, loaded_state->line_count, "Shortest line.");
-    add_line(loaded_state, loaded_state->line_count, "This line is intentionally extended beyond typical length to aggressively test the dynamic memory allocation feature, proving that the char* allocation for this specific string is precise and avoids any internal fragmentation—a necessary check for lightweight systems like ours.");
+    add_line(loaded_state, loaded_state->line_count, "This line is intentionally extended beyond typical length to aggressively test the dynamic memory allocation feature, proving that the char* allocation for this specific string is precise and avoids any internal fragmentationÂ—a necessary check for lightweight systems like ours.");
     show_buffer(loaded_state);
 
-    // --- 5. Cleanup ---
+    
     printf("\n--- 5. Cleanup ---\n");
     cleanup(loaded_state);
 }
@@ -314,3 +314,4 @@ int main() {
 
     return 0;
 }
+
